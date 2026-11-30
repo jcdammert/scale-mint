@@ -227,6 +227,9 @@ export default function NichePageClient({ niche }: { niche: Niche }) {
                 <p className="relative text-base md:text-lg text-foreground leading-relaxed font-medium">
                   {niche.offerLine}
                 </p>
+                <p className="relative mt-4 text-sm text-primary font-semibold">
+                  We only make money if you make money.
+                </p>
               </div>
             </motion.div>
           </div>

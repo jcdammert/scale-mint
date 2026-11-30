@@ -81,7 +81,7 @@ export const niches: Niche[] = [
     ],
 
     offerLine:
-      "If the ads don't bring in more than your ad spend plus our management fee within 60 days of going live, we keep working for free until they do.",
+      "If the ads don't bring you your money back, we either work for free until they do or refund you.",
 
     faqs: [
       {
@@ -153,7 +153,7 @@ export const niches: Niche[] = [
     ],
 
     offerLine:
-      "If the ads don't bring in more than your ad spend plus our management fee within 60 days of going live, we keep working for free until they do.",
+      "If the ads don't bring you your money back, we either work for free until they do or refund you.",
 
     faqs: [
       {
