@@ -22,6 +22,7 @@ export type Niche = {
   problems?: { title: string; body: string }[];
   adConcepts?: AdConcept[];
   offerLine?: string;
+  serviceTypes?: string[];
 
   // Insurance variant fields
   industryExplainerTitle?: string;
@@ -154,6 +155,34 @@ export const niches: Niche[] = [
 
     offerLine:
       "If the ads don't bring you your money back, we either work for free until they do or refund you.",
+
+    serviceTypes: [
+      "Roofing",
+      "Remodeling",
+      "Kitchen and Bath",
+      "Window Tinting",
+      "Window Cleaning",
+      "Asphalt Sealing",
+      "Paver Sealing",
+      "Pressure Washing",
+      "Epoxy Flooring",
+      "Lawn Care",
+      "Landscaping",
+      "Painting",
+      "Pest Control",
+      "Plumbing",
+      "HVAC",
+      "Gutter Cleaning",
+      "Pool Service",
+      "Fencing",
+      "Concrete",
+      "Tree Service",
+      "Junk Removal",
+      "Handyman",
+      "Flooring",
+      "Siding",
+      "Drywall",
+    ],
 
     faqs: [
       {

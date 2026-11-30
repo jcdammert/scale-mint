@@ -236,6 +236,35 @@ export default function NichePageClient({ niche }: { niche: Niche }) {
         </section>
       )}
 
+      {/* ─── SERVICE TYPES LIST ─── */}
+      {niche.serviceTypes && niche.serviceTypes.length > 0 && (
+        <section className="section-padding section-alt">
+          <div className="container mx-auto px-4">
+            <motion.div
+              initial={isMobile ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="mx-auto max-w-4xl"
+            >
+              <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-8 text-center">
+                Home Service Businesses{" "}
+                <span className="text-gradient">We Work With.</span>
+              </h2>
+              <div className="flex flex-wrap gap-3 justify-center">
+                {niche.serviceTypes.map((type) => (
+                  <span
+                    key={type}
+                    className="rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-sm font-medium text-foreground"
+                  >
+                    {type}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </section>
+      )}
+
       {/* ─── INSURANCE: INDUSTRY EXPLAINER ─── */}
       {niche.variant === "insurance" && niche.industryExplainer && (
         <section className="section-padding section-alt">
