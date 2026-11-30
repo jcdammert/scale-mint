@@ -4,6 +4,7 @@ import HeroSection from "@/components/HeroSection";
 import ProblemSection from "@/components/ProblemSection";
 import ServicesSection from "@/components/ServicesSection";
 import HowItWorksSection from "@/components/HowItWorksSection";
+import WhoWeServeStrip from "@/components/WhoWeServeStrip";
 import FinalCTASection from "@/components/FinalCTASection";
 import Footer from "@/components/Footer";
 
@@ -23,6 +24,7 @@ export default function Home() {
       <ServicesSection />
       <ProblemSection />
       <HowItWorksSection />
+      <WhoWeServeStrip />
       <FinalCTASection />
       <Footer />
     </div>

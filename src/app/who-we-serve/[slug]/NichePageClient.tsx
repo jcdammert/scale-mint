@@ -1,0 +1,421 @@
+"use client";
+
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import HowItWorksSection from "@/components/HowItWorksSection";
+import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  Sparkles,
+  AlertCircle,
+  TrendingUp,
+  Globe,
+  Phone,
+} from "lucide-react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { useIsMobile } from "@/hooks/useIsMobile";
+import type { Niche } from "@/data/niches";
+import Link from "next/link";
+
+const addOns = [
+  {
+    icon: TrendingUp,
+    title: "Omnipresence SEO",
+    description:
+      "Show up on Google, Maps, AI search engines, and every local directory in your area. Every inbound lead captured automatically.",
+    href: "/seo",
+  },
+  {
+    icon: Globe,
+    title: "Custom Website",
+    description:
+      "Built to rank and built to convert. Every form submission drops straight into your CRM and triggers follow up.",
+    href: "/services/ai-websites",
+  },
+  {
+    icon: Phone,
+    title: "AI Employee",
+    description:
+      "Answers your phone, replies to texts, qualifies the lead, and books the job even when you are unavailable.",
+    href: "/ai-employee",
+  },
+];
+
+export default function NichePageClient({ niche }: { niche: Niche }) {
+  const isMobile = useIsMobile();
+  const bookHref = `/book?niche=${niche.slug}`;
+
+  return (
+    <div className="min-h-screen">
+      <Navbar />
+
+      <div className="pt-28" />
+
+      {/* ─── HERO ─── */}
+      <section className="relative overflow-hidden pt-8 pb-10 md:pb-16">
+        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[600px] w-[900px] rounded-full bg-primary/5 blur-[120px]" />
+        <div className="container relative mx-auto px-4 text-center">
+          <motion.div
+            initial={isMobile ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3.5 py-1.5"
+          >
+            <Sparkles size={12} className="text-primary" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
+              {niche.eyebrow}
+            </span>
+          </motion.div>
+
+          <motion.h1
+            initial={isMobile ? false : { opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="mx-auto max-w-4xl font-heading text-4xl font-bold leading-[1.05] tracking-tight text-foreground md:text-6xl lg:text-7xl"
+          >
+            {niche.h1Main}{" "}
+            <span className="text-gradient">{niche.h1Gradient}</span>
+          </motion.h1>
+
+          <motion.p
+            initial={isMobile ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="mx-auto mt-7 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg"
+          >
+            {niche.subheadline}
+          </motion.p>
+
+          <motion.div
+            initial={isMobile ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.25 }}
+            className="mt-10"
+          >
+            <a href={bookHref} className="inline-block">
+              <Button
+                variant="cta"
+                size="lg"
+                className="px-8 py-6 text-base animate-glow-pulse"
+              >
+                Request My Demo
+                <ArrowRight size={18} />
+              </Button>
+            </a>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ─── STANDARD: PROBLEMS ─── */}
+      {niche.variant === "standard" && niche.problems && (
+        <section className="section-padding section-alt">
+          <div className="container mx-auto px-4">
+            <motion.div
+              initial={isMobile ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-12"
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-3">
+                Sound Familiar
+              </p>
+              <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground">
+                The Problems We <span className="text-gradient">Fix.</span>
+              </h2>
+            </motion.div>
+
+            <div className="mx-auto max-w-5xl grid gap-6 md:grid-cols-3">
+              {niche.problems.map((p, i) => (
+                <motion.div
+                  key={p.title}
+                  initial={isMobile ? false : { opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                  className="card-glass p-6"
+                >
+                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 border border-primary/20">
+                    <AlertCircle size={18} className="text-primary" />
+                  </div>
+                  <h3 className="font-heading text-base font-semibold text-foreground mb-2">
+                    {p.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {p.body}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ─── STANDARD: AD CONCEPTS ─── */}
+      {niche.variant === "standard" && niche.adConcepts && (
+        <section className="section-padding">
+          <div className="container mx-auto px-4">
+            <motion.div
+              initial={isMobile ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-12"
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-3">
+                What We Run
+              </p>
+              <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground">
+                What the Ads <span className="text-gradient">Look Like.</span>
+              </h2>
+              <p className="mt-3 text-sm text-muted-foreground">
+                Examples of the ad angles we build for this market.
+              </p>
+            </motion.div>
+
+            <div className="mx-auto max-w-5xl grid gap-6 md:grid-cols-3">
+              {niche.adConcepts.map((concept, i) => (
+                <motion.div
+                  key={concept.title}
+                  initial={isMobile ? false : { opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                  className="card-glass p-6 relative overflow-hidden"
+                >
+                  <div className="pointer-events-none absolute -top-6 -right-6 h-20 w-20 rounded-full bg-primary/8 blur-2xl" />
+                  <div className="relative">
+                    <span className="text-[10px] font-bold tracking-widest text-primary/60 uppercase">
+                      Ad Concept {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="font-heading text-base font-semibold text-foreground mt-2 mb-3">
+                      {concept.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {concept.body}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ─── HOW IT WORKS (both variants) ─── */}
+      <HowItWorksSection />
+
+      {/* ─── STANDARD: OFFER LINE ─── */}
+      {niche.variant === "standard" && niche.offerLine && (
+        <section className="section-padding">
+          <div className="container mx-auto px-4">
+            <motion.div
+              initial={isMobile ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="mx-auto max-w-2xl"
+            >
+              <div className="relative overflow-hidden rounded-2xl border border-primary/20 bg-primary/5 p-8 md:p-10 text-center">
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent" />
+                <p className="relative text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-4">
+                  Our Promise
+                </p>
+                <p className="relative text-base md:text-lg text-foreground leading-relaxed font-medium">
+                  {niche.offerLine}
+                </p>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+      )}
+
+      {/* ─── INSURANCE: INDUSTRY EXPLAINER ─── */}
+      {niche.variant === "insurance" && niche.industryExplainer && (
+        <section className="section-padding section-alt">
+          <div className="container mx-auto px-4">
+            <motion.div
+              initial={isMobile ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="mx-auto max-w-3xl"
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-3">
+                Context
+              </p>
+              <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-8">
+                {niche.industryExplainerTitle ?? "How This Market Works"}
+              </h2>
+              <div className="card-glass p-8 md:p-10 space-y-5">
+                {niche.industryExplainer.map((para, i) => (
+                  <p
+                    key={i}
+                    className="text-base leading-relaxed text-muted-foreground"
+                  >
+                    {para}
+                  </p>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </section>
+      )}
+
+      {/* ─── INSURANCE: SEO BLOCK ─── */}
+      {niche.variant === "insurance" && niche.seoBlock && (
+        <section className="section-padding">
+          <div className="container mx-auto px-4">
+            <motion.div
+              initial={isMobile ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="mx-auto max-w-3xl"
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-3">
+                Organic Reach
+              </p>
+              <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-8">
+                {niche.seoBlockTitle ?? "Being Found Online"}
+              </h2>
+              <div className="card-glass p-8 md:p-10">
+                <p className="text-base leading-relaxed text-muted-foreground">
+                  {niche.seoBlock}{" "}
+                  <Link
+                    href="/seo"
+                    className="text-primary hover:underline underline-offset-4"
+                  >
+                    Learn more about our SEO service.
+                  </Link>
+                </p>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+      )}
+
+      {/* ─── FAQ ─── */}
+      <section className="section-padding section-alt">
+        <div className="container mx-auto px-4">
+          <motion.div
+            initial={isMobile ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mx-auto max-w-3xl"
+          >
+            <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-3">
+              Questions
+            </p>
+            <h2 className="text-center font-heading text-2xl md:text-3xl font-bold text-foreground mb-10">
+              <span className="text-gradient">FAQs.</span>
+            </h2>
+            <div className="card-glass overflow-hidden">
+              <Accordion type="single" collapsible className="divide-y divide-border/60">
+                {niche.faqs.map((faq, i) => (
+                  <AccordionItem
+                    key={i}
+                    value={`faq-${i}`}
+                    className="border-0 px-6"
+                  >
+                    <AccordionTrigger className="text-left text-sm font-semibold text-foreground hover:no-underline py-5">
+                      {faq.q}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-sm leading-relaxed text-muted-foreground pb-5">
+                      {faq.a}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ─── ADD-ONS (standard only) ─── */}
+      {niche.variant === "standard" && (
+        <section className="section-padding">
+          <div className="container mx-auto px-4">
+            <motion.div
+              initial={isMobile ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="mx-auto max-w-2xl text-center mb-10"
+            >
+              <h3 className="font-heading text-2xl font-bold text-foreground">
+                <span className="text-gradient">More Services We Run for You.</span>
+              </h3>
+              <p className="mt-3 text-sm text-muted-foreground">
+                Ads are one part of the picture. These are the other services that make them work harder.
+              </p>
+            </motion.div>
+
+            <div className="mx-auto max-w-4xl grid gap-6 grid-cols-1 sm:grid-cols-3">
+              {addOns.map((a, i) => (
+                <motion.a
+                  key={a.title}
+                  href={a.href}
+                  initial={isMobile ? false : { opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.08 }}
+                  className="card-glass p-6 flex flex-col transition-all duration-300 hover:border-primary/30 group cursor-pointer"
+                >
+                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 transition-transform duration-300 group-hover:scale-110">
+                    <a.icon size={20} className="text-primary" />
+                  </div>
+                  <h4 className="mb-2 font-heading text-base font-semibold text-foreground">
+                    {a.title}
+                  </h4>
+                  <p className="text-sm leading-relaxed text-muted-foreground flex-1">
+                    {a.description}
+                  </p>
+                  <div className="mt-4 flex justify-end">
+                    <ArrowRight
+                      size={14}
+                      className="text-primary/50 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary"
+                    />
+                  </div>
+                </motion.a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ─── CLOSING CTA ─── */}
+      <section className="section-padding section-alt">
+        <div className="container mx-auto px-4">
+          <motion.div
+            initial={isMobile ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mx-auto max-w-2xl text-center"
+          >
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
+              Ready to See What This{" "}
+              <span className="text-gradient">Looks Like for You?</span>
+            </h2>
+            <p className="text-muted-foreground mb-8">
+              20-minute call. We walk through your business, show you exactly
+              what we would run, and tell you straight if it fits.
+            </p>
+            <a href={bookHref} className="inline-block">
+              <Button
+                variant="cta"
+                size="lg"
+                className="px-8 py-6 text-base animate-glow-pulse"
+              >
+                Request My Demo
+                <ArrowRight size={18} />
+              </Button>
+            </a>
+          </motion.div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+}

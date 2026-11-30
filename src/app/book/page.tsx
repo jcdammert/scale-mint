@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
@@ -7,6 +8,38 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import Script from "next/script";
 import { useIsMobile } from "@/hooks/useIsMobile";
+import { useSearchParams } from "next/navigation";
+
+const BASE_BOOKING_URL =
+  "https://links.scalemintsolutions.com/widget/booking/ZGnUiOO77z156k5CjxTQ";
+
+function BookingIframe({ isMobile }: { isMobile: boolean }) {
+  const searchParams = useSearchParams();
+  const niche = searchParams.get("niche");
+  const iframeSrc = niche
+    ? `${BASE_BOOKING_URL}?niche=${encodeURIComponent(niche)}`
+    : BASE_BOOKING_URL;
+
+  return (
+    <motion.div
+      initial={isMobile ? false : { opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, delay: 0.15 }}
+      className="mx-auto mt-12 max-w-3xl"
+    >
+      <iframe
+        src={iframeSrc}
+        style={{ width: "100%", border: "none", overflow: "hidden", minHeight: "700px" }}
+        scrolling="no"
+        id="ZGnUiOO77z156k5CjxTQ_1783706155345"
+      />
+      <Script
+        src="https://links.scalemintsolutions.com/js/form_embed.js"
+        strategy="afterInteractive"
+      />
+    </motion.div>
+  );
+}
 
 export default function BookPage() {
   const isMobile = useIsMobile();
@@ -44,23 +77,13 @@ export default function BookPage() {
             </p>
           </motion.div>
 
-          <motion.div
-            initial={isMobile ? false : { opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            className="mx-auto mt-12 max-w-3xl"
+          <Suspense
+            fallback={
+              <div className="mx-auto mt-12 max-w-3xl" style={{ minHeight: "700px" }} />
+            }
           >
-            <iframe
-              src="https://links.scalemintsolutions.com/widget/booking/ZGnUiOO77z156k5CjxTQ"
-              style={{ width: "100%", border: "none", overflow: "hidden", minHeight: "700px" }}
-              scrolling="no"
-              id="ZGnUiOO77z156k5CjxTQ_1783706155345"
-            />
-            <Script
-              src="https://links.scalemintsolutions.com/js/form_embed.js"
-              strategy="afterInteractive"
-            />
-          </motion.div>
+            <BookingIframe isMobile={isMobile} />
+          </Suspense>
         </div>
       </section>
 
