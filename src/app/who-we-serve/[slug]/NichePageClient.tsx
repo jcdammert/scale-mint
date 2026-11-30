@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles, AlertCircle } from "lucide-react";
+import { ArrowRight, Sparkles, AlertCircle, BookOpen, Eye, CalendarDays } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -14,6 +14,8 @@ import {
 } from "@/components/ui/accordion";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import type { Niche } from "@/data/niches";
+
+const medSpaConceptIcons = [BookOpen, Eye, CalendarDays];
 
 const medSpaTrustFactors = [
   {
@@ -113,8 +115,56 @@ export default function NichePageClient({ niche }: { niche: Niche }) {
         </div>
       </section>
 
+      {/* ─── MED SPA: PROBLEMS (editorial numbered) ─── */}
+      {niche.slug === "med-spas" && niche.problems && (
+        <section className="section-padding section-alt">
+          <div className="container mx-auto px-4">
+            <motion.div
+              initial={isMobile ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-14"
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-3">
+                Sound Familiar
+              </p>
+              <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground">
+                The Problems We <span className="text-gradient">Fix.</span>
+              </h2>
+            </motion.div>
+
+            <div className="mx-auto max-w-3xl">
+              {niche.problems.map((p, i) => (
+                <motion.div
+                  key={p.title}
+                  initial={isMobile ? false : { opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.12 }}
+                  className="flex gap-8 md:gap-12 py-10 border-b border-border/40 last:border-0"
+                >
+                  <div className="shrink-0 pt-1 select-none">
+                    <span className="font-heading text-6xl md:text-7xl font-bold leading-none text-primary/15 tabular-nums">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <div className="pt-2">
+                    <h3 className="font-heading text-xl font-bold text-foreground mb-3">
+                      {p.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {p.body}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ─── STANDARD: PROBLEMS ─── */}
-      {niche.variant === "standard" && niche.problems && (
+      {niche.variant === "standard" && niche.problems && niche.slug !== "med-spas" && (
         <section className="section-padding section-alt">
           <div className="container mx-auto px-4">
             <motion.div
@@ -157,8 +207,65 @@ export default function NichePageClient({ niche }: { niche: Niche }) {
         </section>
       )}
 
+      {/* ─── MED SPA: AD CONCEPTS (premium icon cards) ─── */}
+      {niche.slug === "med-spas" && niche.adConcepts && (
+        <section className="section-padding">
+          <div className="container mx-auto px-4">
+            <motion.div
+              initial={isMobile ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-12"
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-3">
+                What We Run
+              </p>
+              <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground">
+                What the Ads <span className="text-gradient">Look Like.</span>
+              </h2>
+              <p className="mt-3 text-sm text-muted-foreground">
+                Examples of the ad angles we build for this market.
+              </p>
+            </motion.div>
+
+            <div className="mx-auto max-w-5xl grid gap-6 md:grid-cols-3">
+              {niche.adConcepts.map((concept, i) => {
+                const Icon = medSpaConceptIcons[i];
+                return (
+                  <motion.div
+                    key={concept.title}
+                    initial={isMobile ? false : { opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.1 }}
+                    className="relative overflow-hidden rounded-2xl border border-border/60 bg-card/60 p-6 group hover:border-primary/30 transition-colors duration-300"
+                  >
+                    <div className="pointer-events-none absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
+                    <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-28 w-36 rounded-full bg-primary/8 blur-2xl" />
+
+                    <div className="relative mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 border border-primary/20 group-hover:bg-primary/15 transition-colors duration-300">
+                      {Icon && <Icon size={22} className="text-primary" />}
+                    </div>
+
+                    <span className="text-[10px] font-bold tracking-widest text-primary/50 uppercase">
+                      Concept {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="relative font-heading text-base font-bold text-foreground mt-1.5 mb-3">
+                      {concept.title}
+                    </h3>
+                    <p className="relative text-sm leading-relaxed text-muted-foreground">
+                      {concept.body}
+                    </p>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ─── STANDARD: AD CONCEPTS ─── */}
-      {niche.variant === "standard" && niche.adConcepts && (
+      {niche.variant === "standard" && niche.adConcepts && niche.slug !== "med-spas" && (
         <section className="section-padding">
           <div className="container mx-auto px-4">
             <motion.div
