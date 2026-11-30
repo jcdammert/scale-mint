@@ -5,14 +5,7 @@ import Footer from "@/components/Footer";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Sparkles,
-  AlertCircle,
-  TrendingUp,
-  Globe,
-  Phone,
-} from "lucide-react";
+import { ArrowRight, Sparkles, AlertCircle } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -21,31 +14,6 @@ import {
 } from "@/components/ui/accordion";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import type { Niche } from "@/data/niches";
-import Link from "next/link";
-
-const addOns = [
-  {
-    icon: TrendingUp,
-    title: "Omnipresence SEO",
-    description:
-      "Show up on Google, Maps, AI search engines, and every local directory in your area. Every inbound lead captured automatically.",
-    href: "/seo",
-  },
-  {
-    icon: Globe,
-    title: "Custom Website",
-    description:
-      "Built to rank and built to convert. Every form submission drops straight into your CRM and triggers follow up.",
-    href: "/services/ai-websites",
-  },
-  {
-    icon: Phone,
-    title: "AI Employee",
-    description:
-      "Answers your phone, replies to texts, qualifies the lead, and books the job even when you are unavailable.",
-    href: "/ai-employee",
-  },
-];
 
 export default function NichePageClient({ niche }: { niche: Niche }) {
   const isMobile = useIsMobile();
@@ -315,12 +283,12 @@ export default function NichePageClient({ niche }: { niche: Niche }) {
               <div className="card-glass p-8 md:p-10">
                 <p className="text-base leading-relaxed text-muted-foreground">
                   {niche.seoBlock}{" "}
-                  <Link
+                  <a
                     href="/seo"
                     className="text-primary hover:underline underline-offset-4"
                   >
                     Learn more about our SEO service.
-                  </Link>
+                  </a>
                 </p>
               </div>
             </motion.div>
@@ -364,57 +332,6 @@ export default function NichePageClient({ niche }: { niche: Niche }) {
           </motion.div>
         </div>
       </section>
-
-      {/* ─── ADD-ONS (standard only) ─── */}
-      {niche.variant === "standard" && (
-        <section className="section-padding">
-          <div className="container mx-auto px-4">
-            <motion.div
-              initial={isMobile ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="mx-auto max-w-2xl text-center mb-10"
-            >
-              <h3 className="font-heading text-2xl font-bold text-foreground">
-                <span className="text-gradient">More Services We Run for You.</span>
-              </h3>
-              <p className="mt-3 text-sm text-muted-foreground">
-                Ads are one part of the picture. These are the other services that make them work harder.
-              </p>
-            </motion.div>
-
-            <div className="mx-auto max-w-4xl grid gap-6 grid-cols-1 sm:grid-cols-3">
-              {addOns.map((a, i) => (
-                <motion.a
-                  key={a.title}
-                  href={a.href}
-                  initial={isMobile ? false : { opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.08 }}
-                  className="card-glass p-6 flex flex-col transition-all duration-300 hover:border-primary/30 group cursor-pointer"
-                >
-                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 transition-transform duration-300 group-hover:scale-110">
-                    <a.icon size={20} className="text-primary" />
-                  </div>
-                  <h4 className="mb-2 font-heading text-base font-semibold text-foreground">
-                    {a.title}
-                  </h4>
-                  <p className="text-sm leading-relaxed text-muted-foreground flex-1">
-                    {a.description}
-                  </p>
-                  <div className="mt-4 flex justify-end">
-                    <ArrowRight
-                      size={14}
-                      className="text-primary/50 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary"
-                    />
-                  </div>
-                </motion.a>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* ─── CLOSING CTA ─── */}
       <section className="section-padding section-alt">
