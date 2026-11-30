@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles, AlertCircle, BookOpen, Eye, CalendarDays } from "lucide-react";
+import { ArrowRight, Sparkles, AlertCircle, BookOpen, Eye, CalendarDays, Layers, MapPin, Camera, Repeat, PlayCircle, FileText } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -16,6 +16,8 @@ import { useIsMobile } from "@/hooks/useIsMobile";
 import type { Niche } from "@/data/niches";
 
 const medSpaConceptIcons = [BookOpen, Eye, CalendarDays];
+const automotiveConceptIcons = [Layers, MapPin, Camera];
+const homeServicesConceptIcons = [Repeat, PlayCircle, FileText];
 
 const medSpaTrustFactors = [
   {
@@ -115,6 +117,242 @@ export default function NichePageClient({ niche }: { niche: Niche }) {
         </div>
       </section>
 
+      {/* ─── AUTOMOTIVE: PROBLEMS (diagnostic panel) ─── */}
+      {niche.slug === "automotive" && niche.problems && (
+        <section className="section-padding section-alt">
+          <div className="container mx-auto px-4">
+            <motion.div
+              initial={isMobile ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-12"
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-3">
+                Sound Familiar
+              </p>
+              <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground">
+                The Problems We <span className="text-gradient">Fix.</span>
+              </h2>
+            </motion.div>
+
+            <div className="mx-auto max-w-3xl rounded-2xl border border-primary/20 bg-card/50 overflow-hidden divide-y divide-border/40">
+              {niche.problems.map((p, i) => (
+                <motion.div
+                  key={p.title}
+                  initial={isMobile ? false : { opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                  className="flex gap-5 items-start px-8 py-7 hover:bg-primary/5 transition-colors duration-200"
+                >
+                  <div className="mt-1.5 shrink-0 relative flex h-2.5 w-2.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary/50 opacity-75" />
+                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-heading text-base font-bold text-foreground mb-2">
+                      {p.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {p.body}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ─── AUTOMOTIVE: AD CONCEPTS (horizontal rows) ─── */}
+      {niche.slug === "automotive" && niche.adConcepts && (
+        <section className="section-padding">
+          <div className="container mx-auto px-4">
+            <motion.div
+              initial={isMobile ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-12"
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-3">
+                What We Run
+              </p>
+              <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground">
+                What the Ads <span className="text-gradient">Look Like.</span>
+              </h2>
+              <p className="mt-3 text-sm text-muted-foreground">
+                Examples of the ad angles we build for this market.
+              </p>
+            </motion.div>
+
+            <div className="mx-auto max-w-3xl space-y-4">
+              {niche.adConcepts.map((concept, i) => {
+                const Icon = automotiveConceptIcons[i];
+                return (
+                  <motion.div
+                    key={concept.title}
+                    initial={isMobile ? false : { opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.1 }}
+                    className="flex gap-5 items-start rounded-2xl border border-border/60 bg-card/50 p-6 hover:border-primary/30 transition-colors duration-300 group"
+                  >
+                    <div className="shrink-0 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 border border-primary/20 group-hover:bg-primary/15 transition-colors duration-300">
+                      {Icon && <Icon size={22} className="text-primary" />}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-4 mb-2">
+                        <h3 className="font-heading text-base font-bold text-foreground">
+                          {concept.title}
+                        </h3>
+                        <span className="shrink-0 text-[10px] font-bold tracking-widest text-primary/40 uppercase">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                      </div>
+                      <p className="text-sm leading-relaxed text-muted-foreground">
+                        {concept.body}
+                      </p>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ─── HOME SERVICES: PROBLEMS (vertical timeline) ─── */}
+      {niche.slug === "home-services" && niche.problems && (
+        <section className="section-padding section-alt">
+          <div className="container mx-auto px-4">
+            <motion.div
+              initial={isMobile ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-14"
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-3">
+                Sound Familiar
+              </p>
+              <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground">
+                The Problems We <span className="text-gradient">Fix.</span>
+              </h2>
+            </motion.div>
+
+            <div className="mx-auto max-w-2xl relative">
+              <div className="absolute left-5 top-5 bottom-5 w-px bg-gradient-to-b from-primary/50 via-primary/20 to-transparent" />
+              {niche.problems.map((p, i) => (
+                <motion.div
+                  key={p.title}
+                  initial={isMobile ? false : { opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.12 }}
+                  className="relative flex gap-7 pb-12 last:pb-0"
+                >
+                  <div className="shrink-0 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-primary/30 bg-background">
+                    <span className="text-xs font-bold text-primary">{i + 1}</span>
+                  </div>
+                  <div className="pt-1.5">
+                    <h3 className="font-heading text-lg font-bold text-foreground mb-2">
+                      {p.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {p.body}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ─── HOME SERVICES: AD CONCEPTS (featured + split grid) ─── */}
+      {niche.slug === "home-services" && niche.adConcepts && (
+        <section className="section-padding">
+          <div className="container mx-auto px-4">
+            <motion.div
+              initial={isMobile ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-12"
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-3">
+                What We Run
+              </p>
+              <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground">
+                What the Ads <span className="text-gradient">Look Like.</span>
+              </h2>
+              <p className="mt-3 text-sm text-muted-foreground">
+                Examples of the ad angles we build for this market.
+              </p>
+            </motion.div>
+
+            <div className="mx-auto max-w-5xl space-y-4">
+              {/* Featured first card */}
+              {niche.adConcepts[0] && (() => {
+                const Icon = homeServicesConceptIcons[0];
+                return (
+                  <motion.div
+                    initial={isMobile ? false : { opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="relative overflow-hidden rounded-2xl border border-primary/25 bg-card/60 p-8 md:p-10 group hover:border-primary/40 transition-colors duration-300"
+                  >
+                    <div className="pointer-events-none absolute bottom-0 right-0 h-48 w-48 rounded-full bg-primary/8 blur-3xl" />
+                    <div className="relative flex flex-col md:flex-row md:items-start gap-6">
+                      <div className="shrink-0 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 border border-primary/20">
+                        {Icon && <Icon size={26} className="text-primary" />}
+                      </div>
+                      <div>
+                        <span className="text-[10px] font-bold tracking-widest text-primary/50 uppercase">Concept 01</span>
+                        <h3 className="font-heading text-xl font-bold text-foreground mt-1 mb-3">
+                          {niche.adConcepts![0].title}
+                        </h3>
+                        <p className="text-sm leading-relaxed text-muted-foreground max-w-2xl">
+                          {niche.adConcepts![0].body}
+                        </p>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })()}
+
+              {/* Two smaller cards below */}
+              <div className="grid gap-4 sm:grid-cols-2">
+                {niche.adConcepts.slice(1).map((concept, i) => {
+                  const Icon = homeServicesConceptIcons[i + 1];
+                  return (
+                    <motion.div
+                      key={concept.title}
+                      initial={isMobile ? false : { opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: (i + 1) * 0.1 }}
+                      className="rounded-2xl border border-border/60 bg-card/50 p-6 hover:border-primary/30 transition-colors duration-300 group"
+                    >
+                      <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 border border-primary/20 group-hover:bg-primary/15 transition-colors duration-300">
+                        {Icon && <Icon size={20} className="text-primary" />}
+                      </div>
+                      <span className="text-[10px] font-bold tracking-widest text-primary/50 uppercase">
+                        Concept {String(i + 2).padStart(2, "0")}
+                      </span>
+                      <h3 className="font-heading text-base font-bold text-foreground mt-1.5 mb-2">
+                        {concept.title}
+                      </h3>
+                      <p className="text-sm leading-relaxed text-muted-foreground">
+                        {concept.body}
+                      </p>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ─── MED SPA: PROBLEMS (editorial numbered) ─── */}
       {niche.slug === "med-spas" && niche.problems && (
         <section className="section-padding section-alt">
@@ -163,8 +401,8 @@ export default function NichePageClient({ niche }: { niche: Niche }) {
         </section>
       )}
 
-      {/* ─── STANDARD: PROBLEMS ─── */}
-      {niche.variant === "standard" && niche.problems && niche.slug !== "med-spas" && (
+      {/* ─── STANDARD: PROBLEMS (fallback for future niches) ─── */}
+      {niche.variant === "standard" && niche.problems && niche.slug !== "med-spas" && niche.slug !== "automotive" && niche.slug !== "home-services" && (
         <section className="section-padding section-alt">
           <div className="container mx-auto px-4">
             <motion.div
@@ -264,8 +502,8 @@ export default function NichePageClient({ niche }: { niche: Niche }) {
         </section>
       )}
 
-      {/* ─── STANDARD: AD CONCEPTS ─── */}
-      {niche.variant === "standard" && niche.adConcepts && niche.slug !== "med-spas" && (
+      {/* ─── STANDARD: AD CONCEPTS (fallback for future niches) ─── */}
+      {niche.variant === "standard" && niche.adConcepts && niche.slug !== "med-spas" && niche.slug !== "automotive" && niche.slug !== "home-services" && (
         <section className="section-padding">
           <div className="container mx-auto px-4">
             <motion.div
