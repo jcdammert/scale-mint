@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, ChevronDown, Workflow, Globe, Phone, Megaphone, TrendingUp } from "lucide-react";
+import { Menu, X, ChevronDown, Workflow, Globe, Phone, Megaphone, TrendingUp, Car, Home, Sparkles, Shield } from "lucide-react";
 import Image from "next/image";
 
 const serviceLinks = [
@@ -11,6 +11,13 @@ const serviceLinks = [
   { label: "SEO", href: "/seo", icon: TrendingUp },
   { label: "Custom Websites", href: "/services/ai-websites", icon: Globe },
   { label: "AI Employee", href: "/ai-employee", icon: Phone },
+];
+
+const nicheLinks = [
+  { label: "Automotive", href: "/who-we-serve/automotive", icon: Car },
+  { label: "Home Services", href: "/who-we-serve/home-services", icon: Home },
+  { label: "Med Spas", href: "/who-we-serve/med-spas", icon: Sparkles },
+  { label: "Insurance", href: "/who-we-serve/insurance", icon: Shield },
 ];
 
 const navLinks = [
@@ -22,13 +29,19 @@ const navLinks = [
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [nichesOpen, setNichesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [mobileNichesOpen, setMobileNichesOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const nichesDropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setServicesOpen(false);
+      }
+      if (nichesDropdownRef.current && !nichesDropdownRef.current.contains(e.target as Node)) {
+        setNichesOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -66,6 +79,42 @@ const Navbar = () => {
                     {link.label}
                   </a>
                 ))}
+              </div>
+            )}
+          </div>
+
+          {/* Who We Serve dropdown */}
+          <div ref={nichesDropdownRef} className="relative">
+            <button
+              onClick={() => setNichesOpen(!nichesOpen)}
+              className="flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Who We Serve
+              <ChevronDown size={14} className={`transition-transform duration-200 ${nichesOpen ? "rotate-180" : ""}`} />
+            </button>
+
+            {nichesOpen && (
+              <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-64 rounded-xl border border-border bg-card/95 backdrop-blur-xl p-2 shadow-2xl shadow-black/40">
+                {nicheLinks.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setNichesOpen(false)}
+                    className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-primary/10 hover:text-foreground"
+                  >
+                    <link.icon size={18} className="text-primary shrink-0" />
+                    {link.label}
+                  </a>
+                ))}
+                <div className="mt-1 border-t border-border/50 pt-1">
+                  <a
+                    href="/who-we-serve"
+                    onClick={() => setNichesOpen(false)}
+                    className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-primary/10 hover:text-foreground"
+                  >
+                    View All Industries
+                  </a>
+                </div>
               </div>
             )}
           </div>
@@ -118,6 +167,37 @@ const Navbar = () => {
                   {link.label}
                 </a>
               ))}
+            </div>
+          )}
+
+          {/* Mobile Who We Serve accordion */}
+          <button
+            onClick={() => setMobileNichesOpen(!mobileNichesOpen)}
+            className="flex w-full items-center justify-between py-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Who We Serve
+            <ChevronDown size={14} className={`transition-transform duration-200 ${mobileNichesOpen ? "rotate-180" : ""}`} />
+          </button>
+          {mobileNichesOpen && (
+            <div className="mb-2 ml-2 space-y-1 border-l border-border pl-3">
+              {nicheLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="flex items-center gap-2 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  <link.icon size={16} className="text-primary" />
+                  {link.label}
+                </a>
+              ))}
+              <a
+                href="/who-we-serve"
+                className="block py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                onClick={() => setMobileOpen(false)}
+              >
+                View All Industries
+              </a>
             </div>
           )}
 
