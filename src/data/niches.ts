@@ -46,7 +46,7 @@ export const niches: Niche[] = [
     h1Main: "More Vehicles Booked.",
     h1Gradient: "Not Just More Leads.",
     subheadline:
-      "We run Meta ads for tint businesses, PPF and ceramic coating installers, wrap shops, and detailers, and build the follow up system that turns those leads into booked appointments.",
+      "More vehicles booked, not just more inquiries. We lock down the sales process first so every lead gets followed up and nothing falls through. When the volume turns on, it flows through a system that is ready for it.",
     variant: "standard",
     stripDescription:
       "Window tint, PPF, ceramic coating, wraps, and detailing.",
@@ -107,7 +107,7 @@ export const niches: Niche[] = [
       title:
         "Meta Ads for Window Tint and Auto Detailing Businesses | Scale Mint",
       description:
-        "We run Meta ads for tint businesses, PPF and ceramic coating installers, wrap shops, and detailers, plus the follow up system that turns leads into booked appointments.",
+        "We help tint shops, PPF installers, ceramic coating businesses, wrap shops, and detailers book more vehicles, not just get more leads. Sales process first, then volume.",
     },
   },
 
@@ -118,7 +118,7 @@ export const niches: Niche[] = [
     h1Main: "More Jobs Booked.",
     h1Gradient: "Not Just More Leads.",
     subheadline:
-      "We run Meta ads for remodelers, pressure washers, epoxy contractors, and window cleaners, and build the follow up system that books the job before the lead goes cold.",
+      "More jobs booked, not just more calls. We build the follow up system before the ads turn on so no lead sits unanswered. When the volume comes in, the process is already there to handle it.",
     variant: "standard",
     stripDescription:
       "Remodeling, pressure washing, epoxy, and window cleaning.",
@@ -206,7 +206,7 @@ export const niches: Niche[] = [
     meta: {
       title: "Meta Ads for Home Service Businesses | Scale Mint",
       description:
-        "We run Meta ads for remodelers, pressure washers, epoxy contractors, and window cleaners, plus the follow up system that books the job.",
+        "We help remodelers, pressure washers, epoxy contractors, and window cleaners book more jobs, not just get more calls. Follow up system first, then we turn on the volume.",
     },
   },
 
@@ -217,7 +217,7 @@ export const niches: Niche[] = [
     h1Main: "More Consults Booked.",
     h1Gradient: "Not Just More Inquiries.",
     subheadline:
-      "We run Meta ads for med spas and build the follow up system that turns inquiries into booked consults, without relying on before and after content that Meta restricts.",
+      "More consults booked, not just more inquiries. We lock down the front desk follow up first so every lead gets a response before they book somewhere else. When the ads run, the system is already closing them.",
     variant: "standard",
     stripDescription: "Aesthetic treatments and consult driven services.",
 
@@ -275,7 +275,7 @@ export const niches: Niche[] = [
     meta: {
       title: "Meta Ads for Med Spas | Scale Mint",
       description:
-        "We run Meta ads for med spas and build the follow up system that turns inquiries into booked consults. Treatment education creative, qualifying forms, automated follow up.",
+        "We help med spas book more consults, not just get more inquiries. Front desk follow up locked down first, then the ads bring in the volume the system is ready to close.",
     },
   },
 
@@ -286,7 +286,7 @@ export const niches: Niche[] = [
     h1Main: "More Appointments Booked.",
     h1Gradient: "Not Just More Leads.",
     subheadline:
-      "We run Meta ads for life insurance and health insurance agents, and build the follow up system that turns those leads into real appointments with people who actually want to talk.",
+      "More real appointments, not just more leads. We build the qualifying and follow up process first so the people who show up actually want to talk. When the volume is there, the pipeline is already ready for it.",
     variant: "insurance",
     stripDescription: "Life insurance and health insurance agents.",
 
@@ -324,7 +324,7 @@ export const niches: Niche[] = [
     meta: {
       title: "Meta Ads for Insurance Agents | Scale Mint",
       description:
-        "We run Meta ads for life insurance and health insurance agents, with qualifying lead forms and instant automated follow up that books appointments.",
+        "We help life insurance and health insurance agents book more real appointments with people who actually want to talk. Qualifying process and follow up built first, then the volume follows.",
     },
   },
 ];
