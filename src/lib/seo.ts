@@ -137,7 +137,6 @@ export const ALL_ROUTES = [
   { path: "/pricing", priority: 0.9, changeFrequency: "monthly" as const },
   { path: "/live-demo", priority: 0.6, changeFrequency: "monthly" as const },
   { path: "/book", priority: 0.95, changeFrequency: "monthly" as const },
-  { path: "/who-we-serve", priority: 0.85, changeFrequency: "monthly" as const },
   { path: "/who-we-serve/automotive", priority: 0.85, changeFrequency: "monthly" as const },
   { path: "/who-we-serve/home-services", priority: 0.85, changeFrequency: "monthly" as const },
   { path: "/who-we-serve/med-spas", priority: 0.85, changeFrequency: "monthly" as const },

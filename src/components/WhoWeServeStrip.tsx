@@ -86,20 +86,6 @@ const WhoWeServeStrip = () => {
           ))}
         </div>
 
-        <motion.div
-          initial={isMobile ? false : { opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mt-8 text-center"
-        >
-          <a
-            href="/who-we-serve"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors"
-          >
-            View all industries
-            <ArrowRight size={14} />
-          </a>
-        </motion.div>
       </div>
     </section>
   );

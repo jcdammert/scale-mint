@@ -106,15 +106,6 @@ const Navbar = () => {
                     {link.label}
                   </a>
                 ))}
-                <div className="mt-1 border-t border-border/50 pt-1">
-                  <a
-                    href="/who-we-serve"
-                    onClick={() => setNichesOpen(false)}
-                    className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-primary/10 hover:text-foreground"
-                  >
-                    View All Industries
-                  </a>
-                </div>
               </div>
             )}
           </div>
@@ -191,13 +182,6 @@ const Navbar = () => {
                   {link.label}
                 </a>
               ))}
-              <a
-                href="/who-we-serve"
-                className="block py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                onClick={() => setMobileOpen(false)}
-              >
-                View All Industries
-              </a>
             </div>
           )}
 
