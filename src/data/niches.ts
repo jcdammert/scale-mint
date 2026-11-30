@@ -255,8 +255,8 @@ export const niches: Niche[] = [
 
     faqs: [
       {
-        q: "Will the ads show before and after content?",
-        a: "No. Meta restricts before and after imagery for cosmetic and health related advertising. We build creative around treatment education, the client experience, and offers. It performs without it.",
+        q: "How do you make sure inquiries actually turn into booked consults?",
+        a: "We build the follow up system before the ads turn on. Every new inquiry gets an instant reply, gets qualified, and gets routed to a booking link automatically. By the time your front desk sees the lead, it is already warm.",
       },
       {
         q: "What if we already run ads on our own?",
