@@ -251,7 +251,8 @@ export const niches: Niche[] = [
       },
     ],
 
-    offerLine: "Start with a 30 day trial.",
+    offerLine:
+      "If the ads don't bring you your money back, we either work for free until they do or refund you.",
 
     faqs: [
       {
@@ -289,6 +290,8 @@ export const niches: Niche[] = [
       "More real appointments, not just more leads. We build the qualifying and follow up process first so the people who show up actually want to talk. When the volume is there, the pipeline is already ready for it.",
     variant: "insurance",
     stripDescription: "Life insurance and health insurance agents.",
+    offerLine:
+      "If the ads don't bring you your money back, we either work for free until they do or refund you.",
 
     industryExplainerTitle: "How Meta Ads Work in Insurance",
     industryExplainer: [

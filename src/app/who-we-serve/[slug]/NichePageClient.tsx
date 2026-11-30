@@ -177,8 +177,8 @@ export default function NichePageClient({ niche }: { niche: Niche }) {
       {/* ─── HOW IT WORKS (both variants) ─── */}
       <HowItWorksSection />
 
-      {/* ─── STANDARD: OFFER LINE ─── */}
-      {niche.variant === "standard" && niche.offerLine && (
+      {/* ─── OFFER LINE ─── */}
+      {niche.offerLine && (
         <section className="section-padding">
           <div className="container mx-auto px-4">
             <motion.div
