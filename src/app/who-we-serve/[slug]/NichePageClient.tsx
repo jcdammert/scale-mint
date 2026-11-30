@@ -49,7 +49,7 @@ const addOns = [
 
 export default function NichePageClient({ niche }: { niche: Niche }) {
   const isMobile = useIsMobile();
-  const bookHref = `/book?niche=${niche.slug}`;
+  const bookHref = "/book";
 
   return (
     <div className="min-h-screen">
