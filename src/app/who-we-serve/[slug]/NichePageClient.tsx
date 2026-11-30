@@ -15,6 +15,39 @@ import {
 import { useIsMobile } from "@/hooks/useIsMobile";
 import type { Niche } from "@/data/niches";
 
+const medSpaTrustFactors = [
+  {
+    label: "Professional website and online profile",
+    width: "96%",
+    description:
+      "The first thing a patient does is look you up. A polished site and complete Google profile signals legitimacy before they ever reach out.",
+  },
+  {
+    label: "Speed of first response",
+    width: "84%",
+    description:
+      "A slow or missing reply after an inquiry reads as disorganized. The practice that responds first almost always wins the consult.",
+  },
+  {
+    label: "Consistent follow up after first contact",
+    width: "75%",
+    description:
+      "One message is not enough. A patient who goes quiet is usually still interested. Consistent follow up is what brings them back.",
+  },
+  {
+    label: "Real reviews and social proof",
+    width: "66%",
+    description:
+      "Patients read reviews before they ever fill out a form. Recency and volume matter more than a perfect score.",
+  },
+  {
+    label: "Clear service and pricing information",
+    width: "55%",
+    description:
+      "Vague or missing pricing creates friction. Patients who have to ask often do not ask — they move on.",
+  },
+];
+
 export default function NichePageClient({ niche }: { niche: Niche }) {
   const isMobile = useIsMobile();
   const bookHref = "/book";
@@ -170,6 +203,57 @@ export default function NichePageClient({ niche }: { niche: Niche }) {
                 </motion.div>
               ))}
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* ─── MED SPA: TRUST SIGNALS ─── */}
+      {niche.slug === "med-spas" && (
+        <section className="section-padding section-alt">
+          <div className="container mx-auto px-4">
+            <motion.div
+              initial={isMobile ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="mx-auto max-w-3xl"
+            >
+              <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-3">
+                Why Patients Choose
+              </p>
+              <h2 className="text-center font-heading text-2xl md:text-3xl font-bold text-foreground mb-4">
+                Trust Is What{" "}
+                <span className="text-gradient">Closes the Consult.</span>
+              </h2>
+              <p className="text-center text-sm text-muted-foreground mb-10 max-w-xl mx-auto">
+                Before a patient ever fills out a form, they have already evaluated your brand across multiple touchpoints. The practices that win are the ones that look credible at every single one of them.
+              </p>
+
+              <div className="card-glass p-8 md:p-10 space-y-7">
+                {medSpaTrustFactors.map((factor, i) => (
+                  <div key={factor.label}>
+                    <p className="text-sm font-semibold text-foreground mb-2">
+                      {factor.label}
+                    </p>
+                    <div className="h-2.5 w-full rounded-full bg-primary/10 mb-2">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: factor.width }}
+                        viewport={{ once: true }}
+                        transition={{
+                          duration: 0.9,
+                          delay: i * 0.12,
+                          ease: "easeOut",
+                        }}
+                        className="h-full rounded-full bg-gradient-to-r from-primary/50 to-primary"
+                      />
+                    </div>
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                      {factor.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
           </div>
         </section>
       )}
