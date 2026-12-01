@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title:
     "Scale Mint — Marketing and Sales Process for Local Service Businesses",
   description:
-    "We run the marketing that brings work in and own the sales process that turns leads into booked jobs. Ads, SEO, website, and automated follow-up — built and managed for local service businesses.",
+    "We run the ads, SEO and website that bring work in. Then we handle the follow up and sales process so no lead goes cold and no ad dollar goes to waste. Built and managed for local service businesses.",
   alternates: { canonical: "/" },
 };
 

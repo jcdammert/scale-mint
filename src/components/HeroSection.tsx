@@ -49,8 +49,8 @@ const HeroSection = () => {
           transition={{ duration: 0.7 }}
           className="mx-auto max-w-5xl font-heading text-4xl font-bold leading-[1.05] tracking-tight text-foreground md:text-6xl lg:text-7xl"
         >
-          More Revenue Booked.{" "}
-          <span className="text-gradient">Not Just More Leads.</span>
+          We Don&apos;t Sell BS Leads.{" "}
+          <span className="text-gradient">We Fill Your Calendar.</span>
         </motion.h1>
 
         <motion.p
@@ -59,7 +59,7 @@ const HeroSection = () => {
           transition={{ duration: 0.7, delay: 0.15 }}
           className="mx-auto mt-7 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg"
         >
-          We run the marketing that brings work in — ads, SEO, and a website built to convert. Then we own the follow-up: automated text-back, lead sequences, and a sales process so nothing goes cold while you&apos;re on the job.
+          We run the ads, SEO and website that bring work in. Then we handle the follow up and sales process, so no lead goes cold and no ad dollar goes to waste.
         </motion.p>
 
         <motion.div
